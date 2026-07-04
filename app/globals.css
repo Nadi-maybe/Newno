@@ -1,0 +1,230 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto,
+    Helvetica, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  font-family: var(--font-sans);
+}
+
+body {
+  background: #ffffff;
+}
+
+html.dark body {
+  background: #191919;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+html.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  background-clip: content-box;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ---------- Editor / TipTap ---------- */
+
+.newno-prose {
+  font-size: 16px;
+  line-height: 1.65;
+  caret-color: #3b78f2;
+}
+
+.newno-prose p.is-editor-empty:first-child::before,
+.newno-prose .is-empty::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+  color: rgba(0, 0, 0, 0.25);
+}
+html.dark .newno-prose .is-empty::before {
+  color: rgba(255, 255, 255, 0.25);
+}
+
+.newno-prose h1 {
+  font-size: 1.7em;
+  font-weight: 700;
+  margin: 1.2em 0 0.3em;
+}
+.newno-prose h2 {
+  font-size: 1.4em;
+  font-weight: 700;
+  margin: 1em 0 0.3em;
+}
+.newno-prose h3 {
+  font-size: 1.15em;
+  font-weight: 700;
+  margin: 0.9em 0 0.3em;
+}
+.newno-prose p {
+  margin: 0.35em 0;
+}
+.newno-prose ul,
+.newno-prose ol {
+  padding-left: 1.4em;
+  margin: 0.35em 0;
+}
+.newno-prose blockquote {
+  border-left: 3px solid rgba(0, 0, 0, 0.15);
+  padding-left: 0.9em;
+  color: rgba(0, 0, 0, 0.6);
+  margin: 0.6em 0;
+}
+html.dark .newno-prose blockquote {
+  border-left-color: rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.65);
+}
+.newno-prose pre {
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 10px;
+  padding: 0.9em 1em;
+  overflow-x: auto;
+  font-size: 0.85em;
+  margin: 0.6em 0;
+}
+html.dark .newno-prose pre {
+  background: rgba(255, 255, 255, 0.06);
+}
+.newno-prose code {
+  background: rgba(0, 0, 0, 0.06);
+  border-radius: 4px;
+  padding: 0.15em 0.35em;
+  font-size: 0.85em;
+}
+html.dark .newno-prose code {
+  background: rgba(255, 255, 255, 0.08);
+}
+.newno-prose pre code {
+  background: none;
+  padding: 0;
+}
+.newno-prose hr {
+  border: none;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  margin: 1.4em 0;
+}
+html.dark .newno-prose hr {
+  border-top-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Images */
+.newno-image-wrapper {
+  margin: 0.6em 0;
+}
+.newno-prose img {
+  margin: 0;
+  border-radius: 8px;
+}
+
+/* Math (KaTeX) */
+.newno-math .katex {
+  color: inherit;
+  font-size: 1.05em;
+}
+
+/* Task list */
+.newno-prose ul[data-type="taskList"] {
+  list-style: none;
+  padding-left: 0.2em;
+}
+.newno-prose ul[data-type="taskList"] li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5em;
+  margin: 0.2em 0;
+}
+.newno-prose ul[data-type="taskList"] li > label {
+  margin-top: 0.3em;
+  user-select: none;
+}
+.newno-prose ul[data-type="taskList"] li > div {
+  flex: 1;
+}
+.newno-prose ul[data-type="taskList"] input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  accent-color: #3b78f2;
+  cursor: pointer;
+}
+.newno-prose ul[data-type="taskList"] li[data-checked="true"] > div {
+  color: rgba(0, 0, 0, 0.35);
+  text-decoration: line-through;
+}
+html.dark .newno-prose ul[data-type="taskList"] li[data-checked="true"] > div {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+/* Drag handle + block gutter */
+.newno-block {
+  position: relative;
+  border-radius: 6px;
+  transition: background-color 0.1s ease;
+}
+.newno-drag-handle {
+  position: absolute;
+  left: -28px;
+  top: 0.15em;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px;
+  color: rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  cursor: grab;
+  transition: opacity 0.12s ease, background-color 0.12s ease;
+}
+html.dark .newno-drag-handle {
+  color: rgba(255, 255, 255, 0.35);
+}
+.newno-block:hover .newno-drag-handle {
+  opacity: 1;
+}
+.newno-drag-handle:hover {
+  background: rgba(0, 0, 0, 0.08);
+}
+html.dark .newno-drag-handle:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+.newno-drag-handle:active {
+  cursor: grabbing;
+}
+
+.newno-drop-indicator {
+  height: 3px;
+  border-radius: 2px;
+  background: #3b78f2;
+  margin: 2px 0;
+}
+
+/* Utility for line clamping in sidebar/menus */
+.line-clamp-1 {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
